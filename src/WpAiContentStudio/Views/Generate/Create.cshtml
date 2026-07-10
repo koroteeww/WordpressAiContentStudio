@@ -1,0 +1,97 @@
+@model WpAiContentStudio.Models.GenerationCreateViewModel
+
+@{
+    ViewData["Title"] = "Generate Content";
+}
+
+<h1>Generate Content</h1>
+
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label asp-for="SiteId" class="form-label">Site</label>
+        <select asp-for="SiteId" class="form-select" asp-items="@(new SelectList(Model.Sites, nameof(WpAiContentStudio.Data.Entities.Site.Id), nameof(WpAiContentStudio.Data.Entities.Site.Name)))">
+            <option value="">-- select --</option>
+        </select>
+        <span asp-validation-for="SiteId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ContentType" class="form-label">Content Type</label>
+        <select asp-for="ContentType" class="form-select">
+            <option value="post">Post</option>
+            <option value="page">Page</option>
+        </select>
+        <span asp-validation-for="ContentType" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="TitleHint" class="form-label">Title hint (optional)</label>
+        <input asp-for="TitleHint" class="form-control" />
+        <span asp-validation-for="TitleHint" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Brief" class="form-label">Brief</label>
+        <textarea asp-for="Brief" class="form-control" rows="6"></textarea>
+        <span asp-validation-for="Brief" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Context Files</label>
+        <div class="form-check">
+            @foreach (var file in Model.ContextFiles)
+            {
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="SelectedContextFileIds" value="@file.Id" id="cf-@file.Id" />
+                    <label class="form-check-label" for="cf-@file.Id">
+                        @file.OriginalName (@file.FileType) — @String.Format("{0:N0}", file.SizeBytes) bytes
+                    </label>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Model" class="form-label">Model</label>
+        <select asp-for="Model" class="form-select" asp-items="@(new SelectList(Model.AvailableModels))"></select>
+        <span class="form-text">Default gpt-4o-mini for cost; gpt-4o for higher quality.</span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Estimate (rough)</label>
+        <div class="form-text" id="estimateText">Attach files / write brief to estimate tokens and cost.</div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Generate</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (function() {
+            const briefEl = document.querySelector('[name="Brief"]');
+            const fileChecks = document.querySelectorAll('input[name="SelectedContextFileIds"]');
+            const estimateEl = document.getElementById('estimateText');
+
+            function wordCount(text) {
+                if (!text) return 0;
+                return text.trim().split(/\s+/).filter(Boolean).length;
+            }
+
+            function estimate() {
+                let words = wordCount(briefEl.value);
+                // Rough: assume attached file text length correlates with size; unable to fetch text here, so show based on count.
+                const checked = Array.from(fileChecks).filter(c => c.checked).length;
+                const attachedWords = checked * 800; // heuristic per file
+                const totalWords = words + attachedWords;
+                const tokens = Math.round(totalWords * 1.3);
+                const cost = (tokens / 1000000 * 0.6).toFixed(4); // assume $0.0006 / 1K tokens => $0.6 / 1M for mini
+                estimateEl.textContent = `Approx ${tokens.toLocaleString()} tokens; ~$${cost} at gpt-4o-mini.`;
+            }
+
+            briefEl.addEventListener('input', estimate);
+            fileChecks.forEach(c => c.addEventListener('change', estimate));
+            estimate();
+        })();
+    </script>
+}

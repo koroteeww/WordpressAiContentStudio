@@ -1,0 +1,79 @@
+@model IEnumerable<WpAiContentStudio.Data.Entities.ContextFile>
+
+@{
+    ViewData["Title"] = "Context Library";
+}
+
+<h1 class="mb-4">Context Library</h1>
+
+@if (TempData["Error"] is string errorMsg)
+{
+    <div class="alert alert-danger">@errorMsg</div>
+}
+
+@if (TempData["Success"] is string successMsg)
+{
+    <div class="alert alert-success">@successMsg</div>
+}
+
+<div class="card mb-4">
+    <div class="card-body">
+        <form asp-action="Upload" asp-controller="ContextLibrary" method="post" enctype="multipart/form-data">
+            <div class="row g-3 align-items-center">
+                <div class="col-auto">
+                    <label for="file" class="col-form-label">Upload (.md, .pdf, .docx)</label>
+                </div>
+                <div class="col">
+                    <input type="file" class="form-control" id="file" name="file" accept=".md,.pdf,.docx" required />
+                </div>
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-primary">Upload</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped align-middle">
+                <thead>
+                    <tr>
+                        <th>Original Name</th>
+                        <th>Type</th>
+                        <th>Size</th>
+                        <th>Uploaded</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="5" class="text-center text-muted">No files yet.</td>
+                    </tr>
+                }
+                else
+                {
+                    foreach (var file in Model)
+                    {
+                        <tr>
+                            <td>@file.OriginalName</td>
+                            <td>@file.FileType</td>
+                            <td>@String.Format("{0:N0} bytes", file.SizeBytes)</td>
+                            <td>@file.UploadedAt.ToString("u")</td>
+                            <td class="text-end">
+                                <form asp-action="Delete" asp-controller="ContextLibrary" method="post" class="d-inline">
+                                    <input type="hidden" name="id" value="@file.Id" />
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete this file?');">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

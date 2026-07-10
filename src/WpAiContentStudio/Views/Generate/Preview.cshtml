@@ -1,0 +1,67 @@
+@model WpAiContentStudio.Models.GenerationPreviewViewModel
+
+@{
+    ViewData["Title"] = "Generation Preview";
+}
+
+<h1>Preview Generated @Model.Generation.ContentType</h1>
+
+<div class="mb-3">
+    <h5>Brief</h5>
+    <pre class="border rounded p-3 bg-light">@Model.Generation.Brief</pre>
+</div>
+
+<div class="mb-3">
+    <h5>Attached Files</h5>
+    @if (Model.AttachedFiles.Any())
+    {
+        <ul>
+            @foreach (var file in Model.AttachedFiles)
+            {
+                <li>@file.OriginalName (@file.FileType)</li>
+            }
+        </ul>
+    }
+    else
+    {
+        <p class="text-muted">None</p>
+    }
+</div>
+
+<div class="mb-3">
+    <h5>Generated Gutenberg Markup</h5>
+    <textarea class="form-control" rows="20" readonly>@Model.Generation.GeneratedMarkup</textarea>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(Model.SuccessMessage))
+{
+    <div class="alert alert-success">@Model.SuccessMessage</div>
+}
+
+@if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+{
+    <div class="alert alert-danger">@Model.ErrorMessage</div>
+}
+
+@if (!string.IsNullOrWhiteSpace(Model.WordPressEditUrl))
+{
+    <div class="mb-3">
+        <a class="btn btn-outline-primary" href="@Model.WordPressEditUrl" target="_blank" rel="noopener">Open in WordPress (draft)</a>
+    </div>
+}
+
+<form asp-action="Push" method="post" class="mb-3">
+    <input type="hidden" name="id" value="@Model.Generation.Id" />
+    <button type="submit" class="btn btn-primary">Push to WordPress</button>
+</form>
+
+<form asp-action="Regenerate" method="post" class="mb-3">
+    <input type="hidden" name="id" value="@Model.Generation.Id" />
+    <div class="mb-3">
+        <label class="form-label">Edit brief and regenerate</label>
+        <textarea name="brief" class="form-control" rows="6">@Model.Generation.Brief</textarea>
+    </div>
+    <button type="submit" class="btn btn-secondary">Regenerate</button>
+</form>
+
+<a class="btn btn-link" asp-action="Create">New generation</a>

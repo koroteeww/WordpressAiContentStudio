@@ -1,0 +1,30 @@
+# Roo project rules
+
+1. Work on exactly one slice per task.
+
+2. At the start, read:
+   - docs/PROJECT_MAP.md
+   - docs/CURRENT_STATUS.md
+   - the current slice specification
+
+3. Do not read docs/00-tech-spec.md in full. Consult only the specific
+   referenced section when the map and slice are insufficient.
+
+4. Do not recursively inspect the repository unless PROJECT_MAP.md is
+   stale or a build error points to an undocumented dependency.
+
+5. Read only files relevant to the current slice. Do not reread a file
+   unless it changed or an error specifically concerns it.
+
+6. Implement directly. Avoid intermediate status messages, long plans,
+   and repeated summaries.
+
+7. Make a coherent batch of edits, then run dotnet build. Do not run
+   restore/build after every individual file.
+
+8. Do not implement later slices.
+
+9. After a successful build:
+   - update docs/PROJECT_MAP.md
+   - update docs/CURRENT_STATUS.md
+   - report the slice Definition of Done

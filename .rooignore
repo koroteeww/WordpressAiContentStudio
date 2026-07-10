@@ -1,0 +1,13 @@
+**/bin/**
+**/obj/**
+**/.vs/**
+**/TestResults/**
+**/coverage/**
+**/wwwroot/lib/**
+**/*.min.js
+**/*.min.css
+**/*.map
+**/*.user
+**/*.suo
+**/.env
+**/secrets.json

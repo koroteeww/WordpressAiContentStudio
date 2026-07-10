@@ -1,0 +1,17 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+
+# VS Code
+.vs/
+
+# Secrets
+appsettings.Development.json
+appsettings.json
+appsettings.Local.json
+*.env
+
+# Roo Code local state (keep .roorules, ignore any local cache if created)
+.roo/cache/

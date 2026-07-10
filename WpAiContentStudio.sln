@@ -1,0 +1,27 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{6BB9F029-676C-41BC-82A8-9F12931D00B9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WpAiContentStudio", "src\WpAiContentStudio\WpAiContentStudio.csproj", "{56B1B8AF-3CBE-4E74-8238-AE98C109756C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{56B1B8AF-3CBE-4E74-8238-AE98C109756C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{56B1B8AF-3CBE-4E74-8238-AE98C109756C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{56B1B8AF-3CBE-4E74-8238-AE98C109756C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{56B1B8AF-3CBE-4E74-8238-AE98C109756C}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{56B1B8AF-3CBE-4E74-8238-AE98C109756C} = {6BB9F029-676C-41BC-82A8-9F12931D00B9}
+	EndGlobalSection
+EndGlobal

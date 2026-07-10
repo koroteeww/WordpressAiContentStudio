@@ -1,0 +1,97 @@
+@model WpAiContentStudio.Models.HistoryIndexViewModel
+
+@{
+    ViewData["Title"] = "History";
+}
+
+<h1>Generation History</h1>
+
+<form method="get" class="row g-3 mb-4">
+    <div class="col-md-3">
+        <label class="form-label">Site</label>
+        <select name="siteId" class="form-select">
+            <option value="">All</option>
+            @foreach (var site in Model.Sites)
+            {
+                <option value="@site.Id" selected="@(Model.SiteId == site.Id ? "selected" : null)">@site.Name</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Content Type</label>
+        <select name="contentType" class="form-select">
+            <option value="">All</option>
+            @foreach (var ct in Model.ContentTypes)
+            {
+                <option value="@ct" selected="@(string.Equals(Model.ContentType, ct, StringComparison.OrdinalIgnoreCase) ? "selected" : null)">@ct</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Status</label>
+        <select name="status" class="form-select">
+            <option value="">All</option>
+            @foreach (var s in Model.Statuses)
+            {
+                <option value="@s" selected="@(string.Equals(Model.Status, s, StringComparison.OrdinalIgnoreCase) ? "selected" : null)">@s</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-3 d-flex align-items-end">
+        <button type="submit" class="btn btn-primary me-2">Filter</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Reset</a>
+    </div>
+</form>
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Created</th>
+            <th>Site</th>
+            <th>Content</th>
+            <th>Status</th>
+            <th>Title Hint</th>
+            <th>WordPress</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.Items.Any())
+        {
+            @foreach (var item in Model.Items)
+            {
+                <tr>
+                    <td>@item.Generation.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>@item.Generation.Site?.Name</td>
+                    <td>@item.Generation.ContentType</td>
+                    <td>@item.Generation.Status</td>
+                    <td>@item.Generation.TitleHint</td>
+                    <td>
+                        @if (!string.IsNullOrWhiteSpace(item.WordPressEditUrl))
+                        {
+                            <a href="@item.WordPressEditUrl" target="_blank" rel="noopener">Edit in WP</a>
+                        }
+                        else
+                        {
+                            <span class="text-muted">-</span>
+                        }
+                    </td>
+                    <td class="text-nowrap">
+                        <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@item.Generation.Id">Details</a>
+                        <a class="btn btn-sm btn-outline-secondary" asp-controller="Generate" asp-action="Preview" asp-route-id="@item.Generation.Id">Preview</a>
+                        <form asp-controller="Generate" asp-action="Push" method="post" class="d-inline">
+                            <input type="hidden" name="id" value="@item.Generation.Id" />
+                            <button type="submit" class="btn btn-sm btn-primary">Push</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr><td colspan="7" class="text-center text-muted">No generations found.</td></tr>
+        }
+    </tbody>
+</table>
+
+<a class="btn btn-link" asp-controller="Generate" asp-action="Create">New generation</a>
